@@ -36,6 +36,14 @@ body {
 
 #root {
   width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.todo-card {
+  width: 100%;
   max-width: 540px;
   background: var(--surface);
   backdrop-filter: blur(24px);
@@ -52,7 +60,7 @@ body {
 }
 
 /* Background Glowing Orbs */
-#root::before {
+.todo-card::before {
   content: '';
   position: absolute;
   top: -100px;
@@ -67,7 +75,7 @@ body {
   pointer-events: none;
 }
 
-#root::after {
+.todo-card::after {
   content: '';
   position: absolute;
   bottom: -150px;
@@ -441,4 +449,31 @@ body {
   .delete-btn {
     opacity: 1;
   }
+}
+
+.user-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: var(--danger-hover);
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.2);
+  transform: translateY(-2px);
 }
